@@ -32,7 +32,7 @@ A comprehensive financial tracking application built with the MERN stack (MongoD
 - Bcryptjs for password hashing
 - CORS for cross-origin resource sharing
 
-## 📁 Project Structure
+##  Project Structure
 
 ```
 expense-tracker/
