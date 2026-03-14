@@ -40,11 +40,16 @@ const Register = () => {
         }
 
         try {
+            console.log('Attempting registration to:', '/api/v1/register');
             const response = await axios.post('/api/v1/register', {
                 username: formData.username,
                 email: formData.email,
                 password: formData.password
+            }, {
+                timeout: 10000 // 10 second timeout
             });
+            
+            console.log('Registration response:', response.data);
             
             // Store token and user data
             localStorage.setItem('token', response.data.token);
@@ -54,7 +59,16 @@ const Register = () => {
             navigate('/');
             window.location.reload();
         } catch (err) {
-            setError(err.response?.data?.message || 'Registration failed');
+            console.error('Registration error:', err);
+            if (err.code === 'ECONNABORTED') {
+                setError('Request timed out - is the backend running?');
+            } else if (err.response) {
+                setError(err.response.data?.message || 'Registration failed: ' + err.response.status);
+            } else if (err.request) {
+                setError('Cannot connect to server - make sure backend is running on port 5001');
+            } else {
+                setError('Registration failed: ' + err.message);
+            }
         } finally {
             setLoading(false);
         }

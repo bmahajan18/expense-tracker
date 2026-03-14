@@ -24,9 +24,16 @@ function Form() {
         setInputState({...inputState, [name]: e.target.value})
         setError('')
     }
-    const handleSubmit = e => {
+    const handleSubmit = async e => {
         e.preventDefault()
-        addIncome(inputState)
+        
+        // Convert date to ISO string if it exists
+        const formattedData = {
+            ...inputState,
+            date: inputState.date ? new Date(inputState.date).toISOString() : ''
+        }
+        
+        await addIncome(formattedData)
         setInputState({
             title: '',
             amount: '',

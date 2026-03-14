@@ -41,8 +41,29 @@ app.get("/", (req, res) => {
 ====================== */
 const transactionRoutes = require("./routes/transactions");
 const authRoutes = require("./routes/auth");
+
+// Mount routes with /api/v1 prefix
 app.use("/api/v1", transactionRoutes);
 app.use("/api/v1", authRoutes);
+
+// Also mount routes at /api for proxy compatibility
+app.use("/api", transactionRoutes);
+app.use("/api", authRoutes);
+
+/* ======================
+   HEALTH CHECK ENDPOINTS
+====================== */
+app.get("/health", (req, res) => {
+    res.status(200).json({ status: "ok", message: "Backend is running 🚀" });
+});
+
+app.get("/api/health", (req, res) => {
+    res.status(200).json({ status: "ok", message: "Backend is running 🚀" });
+});
+
+app.get("/api/v1/health", (req, res) => {
+    res.status(200).json({ status: "ok", message: "Backend is running 🚀" });
+});
 
 /* ======================
    GLOBAL ERROR HANDLER
@@ -58,6 +79,6 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 5001;
 
-app.listen(PORT, () => {
-  console.log(`✅ Server running on port ${PORT}`);
-});
+// app.listen(PORT, () => {
+//   console.log(`✅ Server running on port ${PORT}`);
+// }); // Commented for Vercel serverless

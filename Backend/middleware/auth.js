@@ -22,11 +22,10 @@ const protect = (req, res, next) => {
             console.error('Auth Middleware Error:', error);
             return res.status(401).json({ message: 'Not authorized, invalid token' });
         }
-    }
-
-    if (!token) {
+    } else {
         return res.status(401).json({ message: 'No token, authorization denied' });
     }
 };
 
 module.exports = protect;
+

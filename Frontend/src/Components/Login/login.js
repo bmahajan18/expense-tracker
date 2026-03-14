@@ -24,6 +24,7 @@ const Login = () => {
         setError('');
 
         try {
+            console.log('Attempting login to:', '/api/v1/login');
             const response = await axios.post('/api/v1/login', formData);
             
             // Store token and user data
@@ -34,6 +35,7 @@ const Login = () => {
             navigate('/');
             window.location.reload();
         } catch (err) {
+            console.error('Login error:', err);
             setError(err.response?.data?.message || 'Login failed');
         } finally {
             setLoading(false);

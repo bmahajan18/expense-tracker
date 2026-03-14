@@ -2,6 +2,16 @@ const Expense = require("../models/expenseModel")
 
 exports.addExpense=async(req, res) => {
     const {title,amount,category,description,date} = req.body
+    
+    // Validation - check BEFORE creating object
+    if(!title||!description||!date||!category){
+        return res.status(400).json({message:"All fields required!"})
+    }
+    
+    if(!amount || amount <= 0 || typeof amount !== 'number'){
+        return res.status(400).json({message:"Amount must be a positive number!"})
+    }
+    
     const expense = new Expense({
         user: req.user.id,  // Add user ID from auth middleware
         title,
@@ -10,17 +20,12 @@ exports.addExpense=async(req, res) => {
         description,
         date
     })
+    
     try{
-        if(!title||!description||!date||!category){
-            return res.status(400).json({message:"All fields required!"})
-        }
-        if(amount <= 0 || typeof amount !== 'number'){
-            return res.status(400).json({message:"Amount must be a positive number!"})
-        }
         await expense.save()
         res.status(200).json({message:"Expense added successfully"})
     }catch(e){
-        console.error("Expense Error:", e);
+        console.error("Expense Save Error:", e);
         res.status(500).json({message:"Server Error: " + e.message})
     }
     console.log(expense)
