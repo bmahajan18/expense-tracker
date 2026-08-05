@@ -1,9 +1,7 @@
 import React from "react";
 import { useState, useContext } from "react";
 import axios from "axios";
-
-// Configure axios to use proxy which forwards /api to backend
-const API_URL = "/api/v1";
+import { API_URL } from "../Config/api";
 
 const GlobalContext = React.createContext()
 

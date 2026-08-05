@@ -1,6 +1,5 @@
 import { connectDB } from '../../db/db.js';
 import { register } from '../../controllers/auth.js';
-import cors from '../../middleware/cors.js'; // will create later
 
 export default async function handler(req, res) {
   // CORS

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import styled from 'styled-components';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { API_URL } from '../../Config/api';
 import bg from '../../img/bg.png';
 
 const Login = () => {
@@ -24,8 +25,8 @@ const Login = () => {
         setError('');
 
         try {
-            console.log('Attempting login to:', '/api/v1/login');
-            const response = await axios.post('/api/v1/login', formData);
+            console.log('Attempting login to:', `${API_URL}/login`);
+            const response = await axios.post(`${API_URL}/login`, formData);
             
             // Store token and user data
             localStorage.setItem('token', response.data.token);
@@ -217,4 +218,3 @@ const LoginPageStyled = styled.div`
 `;
 
 export default Login;
-

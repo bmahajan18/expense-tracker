@@ -1,0 +1,22 @@
+# Render Blueprint for the Expense Tracker Backend
+# Deploy via: https://dashboard.render.com/blueprints
+services:
+  # Backend API Web Service
+  - type: web
+    name: expense-tracker-backend
+    runtime: node
+    rootDir: Backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: MONGO_URL
+        sync: false
+        # Set this in the Render dashboard to your MongoDB Atlas connection string
+      - key: JWT_SECRET
+        sync: false
+        # Set this in the Render dashboard to a strong random string
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGIN
+        sync: false
+        # Comma-separated list of allowed origins, e.g. https://expense-tracker.vercel.app

@@ -727,12 +727,7 @@ Never assume anything from the frontend is safe:
 
 ### 1. Consistent Error Handling
 ```javascript
-try {
-    // Something that might fail
-} catch (error) {
-    console.error('Descriptive error:', error);
-    res.status(500).json({ message: 'Helpful error message' });
-}
+
 ```
 
 ### 2. Async/Await Instead of .then() Chains

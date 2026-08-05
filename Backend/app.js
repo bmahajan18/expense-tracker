@@ -1,7 +1,7 @@
 const express = require("express");
 const cors = require("cors");
 const dotenv = require("dotenv");
-const { db } = require("./db/db");
+const { connectDB } = require("./db/db");
 
 dotenv.config();
 
@@ -12,9 +12,18 @@ const app = express();
 ====================== */
 
 // Allow frontend (React) to access backend
+// CORS origins are configurable via CORS_ORIGIN env var (comma-separated).
+// In production, set CORS_ORIGIN to your Vercel frontend URL.
+// Falls back to allowing all origins in production for flexibility.
+const allowedOrigins = process.env.CORS_ORIGIN
+  ? process.env.CORS_ORIGIN.split(",").map((o) => o.trim())
+  : (process.env.NODE_ENV === "production"
+      ? "*"
+      : ["http://localhost:3000", "http://127.0.0.1:3000"]);
+
 app.use(
   cors({
-    origin: ["http://localhost:3000", "http://127.0.0.1:3000"], // Allow frontend origins
+    origin: allowedOrigins,
     methods: ["GET", "POST", "PUT", "DELETE", "PATCH"],
     credentials: true,
   })
@@ -26,7 +35,7 @@ app.use(express.json());
 /* ======================
    DATABASE CONNECTION
 ====================== */
-db();
+connectDB();
 
 /* ======================
    TEST ROUTE
@@ -79,6 +88,6 @@ app.use((err, req, res, next) => {
 
 const PORT = process.env.PORT || 5001;
 
-// app.listen(PORT, () => {
-//   console.log(`✅ Server running on port ${PORT}`);
-// }); // Commented for Vercel serverless
+app.listen(PORT, () => {
+  console.log(`✅ Server running on port ${PORT}`);
+});

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import styled from 'styled-components';
 import { Link, useNavigate } from 'react-router-dom';
 import axios from 'axios';
+import { API_URL } from '../../Config/api';
 import bg from '../../img/bg.png';
 
 const Register = () => {
@@ -40,8 +41,8 @@ const Register = () => {
         }
 
         try {
-            console.log('Attempting registration to:', '/api/v1/register');
-            const response = await axios.post('/api/v1/register', {
+            console.log('Attempting registration to:', `${API_URL}/register`);
+            const response = await axios.post(`${API_URL}/register`, {
                 username: formData.username,
                 email: formData.email,
                 password: formData.password
@@ -277,4 +278,3 @@ const RegisterPageStyled = styled.div`
 `;
 
 export default Register;
-
